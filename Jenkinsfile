@@ -4,20 +4,32 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git 'https://github.com/MidhunPalanisamy/JENKINS_JAVA.git'
+                // Checkout your Git repository
+                git url: 'https://github.com/MidhunPalanisamy/JENKINS_JAVA.git', branch: 'main'
             }
         }
 
-        stage('Build') {
+        stage('Compile') {
             steps {
+                // Compile the Java program
                 sh 'javac code.java'
             }
         }
 
-        stage('Execute') {
+        stage('Run') {
             steps {
+                // Run the compiled Java program
                 sh 'java code'
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed. Check errors above.'
         }
     }
 }
