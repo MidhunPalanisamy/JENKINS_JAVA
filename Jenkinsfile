@@ -17,7 +17,7 @@ pipeline {
 
     post {
         success {
-            echo 'Pipeline completed successfully!'
+            echo 'Pipeline successfully Executed!'
         }
         failure {
             echo 'Pipeline failed. Check errors above.'
